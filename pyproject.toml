@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshforge"
+version = "1.0.0"
+description = "🔐 SSHForge - Lightweight SSH Connection Intelligent Management Engine CLI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "SSHForge Team", email = "sshforge@example.com"}
+]
+keywords = [
+    "ssh",
+    "connection-manager",
+    "terminal",
+    "tui",
+    "cli",
+    "server-management",
+    "devops",
+    "sysadmin",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Terminals",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "isort>=5.0",
+    "mypy>=1.0",
+    "flake8>=6.0",
+]
+
+[project.scripts]
+sshforge = "sshforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/SSHForge"
+Documentation = "https://github.com/gitstq/SSHForge#readme"
+Repository = "https://github.com/gitstq/SSHForge"
+Issues = "https://github.com/gitstq/SSHForge/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sshforge*"]
+
+[tool.setuptools.package-data]
+sshforge = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
