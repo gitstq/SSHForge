@@ -8,7 +8,7 @@ import json
 import os
 import shutil
 
-from .models import Server, Group, SSHForgeConfig, ConnectionHistory
+from .models import Server, Group, SSHForgeConfig, ConnectionHistory, SSHConfig
 
 
 class SSHForge:
